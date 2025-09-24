@@ -1,0 +1,44 @@
+import { Card, CardContent, CardHeader, CardTitle } from "./ui/card";
+import Image from "next/image";
+import { Badge } from "./ui/badge";
+import { ITADGame } from "@/types/api-responses";
+import { getGameImageSrc } from "@/lib/utils";
+import { getGameStoreLogo } from "@/lib/constants";
+
+export default function GameCard({ game }: { game: ITADGame }) {
+  const store = getGameStoreLogo(game.deal.shop.id);
+
+  return (
+    <Card className="p-0 rounded-md overflow-hidden">
+      <div className="relative isolate h-80">
+        <Image
+          src={getGameImageSrc(game.assets)}
+          alt={`${game.title} cover art`}
+          fill={true}
+          className="object-cover -z-10"
+        />
+
+        <div className="text-white  z-10 absolute bottom-0 left-0 right-0 p-4 bg-primary/60 backdrop-blur-sm">
+          <CardHeader className="px-0">
+            <CardTitle className="font-semibold capitalize">
+              {game.title}
+            </CardTitle>
+          </CardHeader>
+          <CardContent className="flex justify-between mt-2 px-0">
+            <div className="space-x-2">
+              <Badge className="bg-chart-2 px-2.5 py-1">
+                -{game.deal.cut ?? 0}%
+              </Badge>
+              <span>&#36;{game.deal.price.amount}</span>
+            </div>
+
+            <div className="flex gap-1 items-center">
+              {store && <store.icon size={14} />}
+              <span>{game.deal.shop.name}</span>
+            </div>
+          </CardContent>
+        </div>
+      </div>
+    </Card>
+  );
+}
